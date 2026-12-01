@@ -1,0 +1,3651 @@
+
+/* ================================
+   CONFIGURACIÓN GENERAL
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #292929;
+    color: #e5e5e5;
+    font-family: 'Roboto Condensed', sans-serif;
+    background-image: url("inertia-body.png");
+    background-size: cover;       
+    background-position: center;  
+    background-repeat: no-repeat; 
+    background-attachment: fixed; 
+    min-height: 100vh;            
+    margin: 0;
+}
+
+
+/* ================================
+   BARRA DE NAVEGACIÓN
+================================ */
+
+.navbar {
+    width: 100%;
+    height: 55px;
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 20px;
+
+    z-index: 100;
+
+    background: rgba(20, 20, 20, 0.18);
+}
+
+
+/* LOGOTIPO */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    text-decoration: none;
+    color: rgb(255, 255, 255);
+
+    font-family: 'Oswald', sans-serif;
+    font-size: 17px;
+    font-weight: 500;
+
+    white-space: nowrap;
+}
+
+.brand img {
+    width: 35px;
+    height: 35px;
+    object-fit: contain;
+}
+
+
+/* MENÚ */
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.menu a {
+    color: #f8f8f8;
+    text-decoration: none;
+
+    font-family: 'Oswald', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+
+    transition: color 0.2s;
+}
+
+.menu a:hover {
+    color: #aaaaaa;
+}
+
+
+/* MENÚ DESPLEGABLE */
+
+.dropdown {
+    position: relative;
+    height: 55px;
+
+    display: flex;
+    align-items: center;
+}
+
+.dropdown-content {
+    display: none;
+
+    position: absolute;
+    top: 55px;
+    left: 0;
+
+    min-width: 190px;
+
+    background: #292929;
+
+    border-top: 2px solid #777777;
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+}
+
+.dropdown-content a {
+    display: block;
+    padding: 12px 15px;
+
+    font-size: 13px;
+}
+
+.dropdown-content a:hover {
+    background: #414141;
+}
+
+.dropdown:hover .dropdown-content,
+.dropdown:focus-within .dropdown-content {
+    display: block;
+}
+
+
+/* ================================
+   PORTADA PRINCIPAL
+================================ */
+
+.hero {
+    width: 100%;
+    height: 100vh;
+    min-height: 550px;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-image: url("imagenes/portada.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+/* OSCURECER IMAGEN */
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.48);
+}
+
+
+/* TEXTO CENTRAL */
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+
+    text-align: center;
+    padding: 20px;
+}
+
+.hero-content h1 {
+    font-family: 'Oswald', sans-serif;
+
+    font-size: clamp(48px, 6vw, 82px);
+    font-weight: 600;
+
+    letter-spacing: 2px;
+
+    color: rgb(255, 255, 255);
+}
+
+.hero-content p {
+    margin-top: 12px;
+
+    font-family: Georgia, serif;
+    font-size: clamp(15px, 2vw, 25px);
+
+    font-weight: bold;
+    font-style: italic;
+
+    color: #eeeeee;
+    letter-spacing: 1px;
+}
+
+
+/* FLECHA PARA BAJAR */
+
+.scroll-down {
+    position: absolute;
+
+    bottom: 25px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 30px;
+    height: 30px;
+
+    z-index: 3;
+}
+
+.scroll-down span {
+    display: block;
+
+    width: 14px;
+    height: 14px;
+
+    border-right: 3px solid #eeeeee;
+    border-bottom: 3px solid #eeeeee;
+
+    transform: rotate(45deg);
+
+    margin: 3px auto;
+
+    animation: arrow 1.5s infinite;
+}
+
+@keyframes arrow {
+    0% {
+        transform: rotate(45deg) translate(0, 0);
+        opacity: 0.4;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: rotate(45deg) translate(5px, 5px);
+        opacity: 0.4;
+    }
+}
+
+
+/* ================================
+   SEPARADOR
+================================ */
+
+.separator {
+    width: 100%;
+    height: 75px;
+
+    background: #494949;
+}
+
+
+/* ================================
+   CONTENIDO PRINCIPAL
+================================ */
+
+.content {
+    width: 100%;
+    background: #292929;
+
+    padding-bottom: 50px;
+}
+
+
+/* EMBLEMA Y BIENVENIDA */
+
+.welcome-section {
+    min-height: 550px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 60px 20px;
+}
+
+.emblem {
+    width: 260px;
+    height: 260px;
+
+    margin-bottom: 40px;
+}
+
+.emblem img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+.welcome-section h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 32px;
+
+    letter-spacing: 2px;
+}
+
+.welcome-subtitle {
+    margin-top: 15px;
+
+    font-size: 13px;
+    letter-spacing: 2px;
+
+    color: #aaaaaa;
+}
+
+
+/* ================================
+   PANELES DE INFORMACIÓN
+================================ */
+
+.info-section {
+    max-width: 1250px;
+
+    margin: 0 auto;
+    padding: 25px 30px;
+}
+
+.info-text {
+    background: #383838;
+
+    padding: 35px 40px;
+
+    border-left: 4px solid #777777;
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.info-text h2 {
+    font-family: 'Oswald', sans-serif;
+
+    font-size: 29px;
+    font-weight: 600;
+
+    margin-bottom: 22px;
+
+    color: #e2e2e2;
+}
+
+.info-text p {
+    max-width: 950px;
+
+    font-size: 16px;
+    line-height: 1.8;
+
+    color: #cccccc;
+
+    margin-bottom: 12px;
+}
+
+
+/* ================================
+   PIE DE PÁGINA
+================================ */
+
+.footer {
+    background: #202020;
+
+    padding: 35px 20px;
+
+    text-align: center;
+
+    border-top: 1px solid #454545;
+}
+
+.footer p {
+    font-family: 'Oswald', sans-serif;
+
+    font-size: 20px;
+    font-weight: bold;
+
+    margin-bottom: 10px;
+}
+
+.footer span {
+    font-size: 11px;
+    letter-spacing: 1px;
+
+    color: #888888;
+}
+
+
+/* ================================
+   ADAPTACIÓN A CELULARES
+================================ */
+
+@media (max-width: 1000px) {
+
+    .navbar {
+        height: auto;
+        min-height: 60px;
+
+        flex-wrap: wrap;
+        padding: 10px 15px;
+    }
+
+    .menu {
+        width: 100%;
+
+        justify-content: center;
+        flex-wrap: wrap;
+
+        gap: 12px 18px;
+        padding-top: 10px;
+    }
+
+    .menu a {
+        font-size: 12px;
+    }
+
+    .dropdown {
+        height: auto;
+    }
+
+    .dropdown-content {
+        top: 25px;
+    }
+
+    .hero {
+        min-height: 650px;
+    }
+
+    .info-section {
+        padding: 20px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .brand {
+        font-size: 15px;
+    }
+
+    .menu {
+        justify-content: flex-start;
+        gap: 10px 15px;
+    }
+
+    .hero-content h1 {
+        font-size: 43px;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+    }
+
+    .emblem {
+        width: 190px;
+        height: 190px;
+    }
+
+    .info-text {
+        padding: 25px 20px;
+    }
+
+    .info-text h2 {
+        font-size: 23px;
+    }
+
+    .info-text p {
+        font-size: 14px;
+    }
+
+}
+
+/* ==========================================
+   HISTORIA DEL MUNDO - TWDW INERTIA
+========================================== */
+
+
+/* ENCABEZADO DE LA PÁGINA */
+
+.lore-hero {
+    position: relative;
+
+    width: 100%;
+    height: 350px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-image: url("imagenes/lore-banner.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.lore-hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.52);
+}
+
+.lore-hero-content {
+    position: relative;
+    z-index: 2;
+
+    text-align: center;
+    padding: 20px;
+}
+
+.lore-hero-content h1 {
+    font-family: 'Oswald', sans-serif;
+
+    font-size: clamp(42px, 6vw, 76px);
+    font-weight: 600;
+
+    letter-spacing: 2px;
+
+    color: white;
+}
+
+
+/* ==========================================
+   CONTENEDOR HISTÓRICO
+========================================== */
+
+.history-container {
+    width: 100%;
+
+    background: #292929;
+
+    padding-top: 10px;
+    padding-bottom: 50px;
+}
+
+
+/* ==========================================
+   DISTRIBUCIÓN DE CADA CAPÍTULO
+========================================== */
+
+.history-entry {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+
+    gap: 45px;
+
+    padding: 25px 2.8% 50px;
+
+    align-items: start;
+
+    scroll-margin-top: 70px;
+}
+
+
+/* ALTERNAR IMAGEN Y TEXTO */
+
+.history-entry.history-reverse {
+
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+
+}
+
+.history-reverse .history-figure {
+    order: 2;
+}
+
+.history-reverse .history-text {
+    order: 1;
+}
+
+
+/* ==========================================
+   IMÁGENES
+========================================== */
+
+.history-figure {
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+}
+
+.history-photo {
+    width: 100%;
+    height: 410px;
+
+    background-color: #444444;
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+/* IMÁGENES DE CADA CAPÍTULO */
+
+.photo-01 {
+    background-image: url("HF1.png");
+}
+
+.photo-02 {
+    background-image: url("imagenes/historia-02.jpg");
+}
+
+.photo-03 {
+    background-image: url("HF2.png");
+}
+
+.photo-04 {
+    background-image: url("imagenes/historia-04.jpg");
+}
+
+.photo-05 {
+    background-image: url("HF3.png");
+}
+
+.photo-06 {
+    background-image: url("imagenes/historia-06.jpg");
+}
+
+.photo-07 {
+    background-image: url("HF4.png");
+}
+
+.photo-08 {
+    background-image: url("imagenes/historia-08.jpg");
+}
+
+.photo-09 {
+    background-image: url("HF5.png");
+}
+
+.photo-10 {
+    background-image: url("imagenes/historia-10.jpg");
+}
+
+.photo-11 {
+    background-image: url("imagenes/historia-11.jpg");
+}
+
+.photo-12 {
+    background-image: url("HF6.png");
+}
+
+
+/* DESCRIPCIÓN DE LAS IMÁGENES */
+
+.history-figure figcaption {
+    margin-top: 12px;
+
+    font-size: 10px;
+
+    color: #c2c2c2;
+
+    text-align: center;
+}
+
+
+/* ==========================================
+   TEXTO HISTÓRICO
+========================================== */
+
+.history-text {
+    width: 100%;
+    min-width: 0;
+
+    padding-top: 22px;
+}
+
+.history-text h2 {
+    font-family: 'Oswald', sans-serif;
+
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 600;
+
+    line-height: 1.2;
+
+    color: #e2e2e2;
+
+    margin-bottom: 38px;
+
+    letter-spacing: 0.5px;
+}
+
+
+/* CITAS */
+
+.history-text blockquote {
+    font-size: 15px;
+
+    font-weight: bold;
+    font-style: italic;
+
+    color: #e0e0e0;
+
+    margin-bottom: 8px;
+
+    border: none;
+}
+
+
+/* FECHAS Y REFERENCIAS */
+
+.history-date {
+    display: block;
+
+    font-size: 12px;
+
+    font-style: italic;
+
+    color: #bcbcbc;
+
+    margin-bottom: 23px;
+}
+
+
+/* PÁRRAFOS */
+
+.history-text p {
+    font-family: 'Roboto Condensed', sans-serif;
+
+    font-size: 15px;
+
+    line-height: 1.65;
+
+    color: #d0d0d0;
+
+    margin-bottom: 13px;
+}
+
+
+/* ==========================================
+   EFECTO AL PASAR SOBRE LAS IMÁGENES
+========================================== */
+
+.history-photo {
+    transition: filter 0.3s ease;
+}
+
+.history-figure:hover .history-photo {
+    filter: brightness(1.12);
+}
+
+
+/* ==========================================
+   PIE DE PÁGINA
+========================================== */
+
+.lore-page .footer {
+    margin-top: 20px;
+}
+
+
+/* ==========================================
+   TABLETS
+========================================== */
+
+@media (max-width: 1000px) {
+
+    .lore-hero {
+        height: 320px;
+        padding-top: 80px;
+    }
+
+    .history-entry,
+    .history-entry.history-reverse {
+
+        grid-template-columns: 1fr;
+
+        gap: 20px;
+
+        padding: 25px 4% 45px;
+    }
+
+    .history-figure,
+    .history-reverse .history-figure {
+        order: 1;
+    }
+
+    .history-text,
+    .history-reverse .history-text {
+        order: 2;
+    }
+
+    .history-photo {
+        height: 380px;
+    }
+
+    .history-text {
+        padding-top: 5px;
+    }
+
+}
+
+
+/* ==========================================
+   CELULARES
+========================================== */
+
+@media (max-width: 600px) {
+
+    .lore-hero {
+        height: 280px;
+    }
+
+    .lore-hero-content h1 {
+        font-size: 39px;
+    }
+
+    .history-entry,
+    .history-entry.history-reverse {
+        padding: 20px 18px 35px;
+        gap: 18px;
+    }
+
+    .history-photo {
+        height: 240px;
+    }
+
+    .history-text h2 {
+        font-size: 27px;
+        margin-bottom: 23px;
+    }
+
+    .history-text blockquote {
+        font-size: 13px;
+    }
+
+    .history-date {
+        font-size: 11px;
+    }
+
+    .history-text p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+}
+
+
+/* ==================================
+   NAVEGACIÓN GLOBAL COMPARTIDA
+================================== */
+
+#navbar-container {
+    position: relative;
+    z-index: 1000;
+}
+
+.navbar {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 55px;
+
+    z-index: 1000;
+
+    background: rgba(28, 28, 28, 0.78);
+
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.dropdown-content {
+    z-index: 1001;
+}
+
+/* ==========================================
+   SITUACIÓN ACTUAL
+========================================== */
+
+.situation-hero {
+
+    background-image: url("imagenes/situacion-banner.jpg");
+
+    background-position: center;
+    background-size: cover;
+
+}
+
+
+/* IMAGEN DE AMÉRICA */
+
+.america-photo {
+
+    background-image: url("SA1.png");
+
+    background-position: center;
+
+}
+
+
+/* IMAGEN DE CHATHAM */
+
+.chatham-photo {
+
+    background-image: url("SC1.png");
+
+    background-position: center;
+
+}
+
+
+/* AJUSTES DE LOS APARTADOS */
+
+#america,
+#chatham {
+
+    scroll-margin-top: 75px;
+
+}
+
+
+/* SEPARACIÓN ENTRE LOS DOS APARTADOS */
+
+#chatham {
+
+    margin-top: 15px;
+
+}
+
+
+/* ADAPTACIÓN A PANTALLAS PEQUEÑAS */
+
+@media (max-width: 1000px) {
+
+    .situation-hero {
+
+        height: 320px;
+
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .situation-hero {
+
+        height: 280px;
+
+    }
+
+}
+
+/* ==========================================
+   ENTRADAS HISTÓRICAS SIN IMAGEN
+   Ocupan el ancho completo del apartado.
+========================================== */
+
+.history-entry.history-full {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.history-entry.history-full .history-text {
+    grid-column: 1 / -1;
+    width: 100%;
+}
+
+
+/* ==========================================
+   SEGUNDOS RECUADROS DE SITUACIÓN ACTUAL
+========================================== */
+
+.america-photo-02 {
+    background-image: url("SA2.png");
+    background-position: center;
+    margin-top: 20px;
+}
+
+.chatham-photo-02 {
+    background-image: url("SC2.png");
+    background-position: center;
+    margin-top: 20px;
+}
+/* ESPACIO ENTRE LOS RECUADROS DE IMÁGENES */
+
+.history-figure .history-photo ~ .history-photo {
+    margin-top: 150px;
+}
+
+/* ==========================================
+   SECCIÓN DE PERSONAJES
+========================================== */
+
+
+/* PORTADA */
+
+.character-hero {
+
+    background-image: url("imagenes/personajes-banner.jpg");
+
+    background-position: center;
+    background-size: cover;
+
+}
+
+
+/* IMÁGENES DE CREACIÓN DE PERSONAJE */
+
+.character-photo-01 {
+
+    background-image: url("PJ1.png");
+
+}
+
+.character-photo-02 {
+
+    background-image: url("PJ2.png");
+
+}
+
+.character-photo-03 {
+
+    background-image: url("PJ3.png");
+
+}
+
+
+/* ==========================================
+   ACLARACIONES DE ROL
+========================================== */
+
+.role-container {
+
+    width: 100%;
+    max-width: 1500px;
+
+    margin: 0 auto;
+
+    padding: 35px 3% 70px;
+
+}
+
+.role-image {
+
+    width: 100%;
+    margin: 0 0 30px 0;
+
+}
+
+.role-image img {
+
+    display: block;
+
+    width: 100%;
+    max-height: 540px;
+
+    object-fit: cover;
+    object-position: center;
+
+}
+
+.role-image figcaption {
+
+    margin-top: 12px;
+
+    text-align: center;
+
+    color: #bdbdbd;
+
+    font-size: 11px;
+
+}
+
+.role-text {
+
+    width: 100%;
+
+    background: #383838;
+
+    padding: 35px 40px;
+
+    border-left: 4px solid #777777;
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+
+}
+
+.role-text h2 {
+
+    font-family: 'Oswald', sans-serif;
+
+    font-size: 34px;
+
+    color: #e2e2e2;
+
+    margin-bottom: 25px;
+
+}
+
+.role-text blockquote {
+
+    font-size: 15px;
+
+    font-weight: bold;
+    font-style: italic;
+
+    color: #e0e0e0;
+
+    margin-bottom: 10px;
+
+}
+
+.role-text p {
+
+    font-family: 'Roboto Condensed', sans-serif;
+
+    font-size: 16px;
+
+    line-height: 1.8;
+
+    color: #d0d0d0;
+
+    margin-bottom: 15px;
+
+}
+
+
+/* ==========================================
+   ORÍGENES - PÁGINA PREPARADA
+========================================== */
+
+.origins-hero {
+
+    background-image: url("imagenes/personajes-banner.jpg");
+
+    background-position: center;
+    background-size: cover;
+
+}
+
+.origins-container {
+
+    width: 100%;
+    min-height: 420px;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 50px 20px;
+
+    background: #292929;
+
+}
+
+.origins-placeholder {
+
+    width: 100%;
+    max-width: 950px;
+
+    background: #383838;
+
+    padding: 55px 35px;
+
+    text-align: center;
+
+    border-top: 3px solid #777777;
+
+}
+
+.origins-placeholder h2 {
+
+    font-family: 'Oswald', sans-serif;
+
+    font-size: 34px;
+
+    margin-bottom: 18px;
+
+    color: #e2e2e2;
+
+}
+
+.origins-placeholder p {
+
+    font-size: 15px;
+
+    color: #bdbdbd;
+
+}
+
+
+/* ==========================================
+   ADAPTACIÓN A CELULARES
+========================================== */
+
+@media (max-width: 1000px) {
+
+    .role-container {
+
+        padding: 25px 4% 50px;
+
+    }
+
+    .role-image img {
+
+        max-height: 400px;
+
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .role-container {
+
+        padding: 20px 18px 40px;
+
+    }
+
+    .role-text {
+
+        padding: 25px 20px;
+
+    }
+
+    .role-text h2 {
+
+        font-size: 26px;
+
+    }
+
+    .role-text p {
+
+        font-size: 14px;
+
+    }
+
+    .origins-placeholder {
+
+        padding: 35px 20px;
+
+    }
+
+    .origins-placeholder h2 {
+
+        font-size: 27px;
+
+    }
+
+}
+
+/* ==========================================
+   CREACIÓN DE PERSONAJE
+   COLORES Y LISTAS PERSONALIZADAS
+========================================== */
+
+
+/* COLORES DE LOS TRES APARTADOS */
+
+.character-blue {
+    --character-accent: #579bdc;
+}
+
+.character-yellow {
+    --character-accent: #dfb849;
+}
+
+.character-purple {
+    --character-accent: #a982d6;
+}
+
+
+/* COLOREAR LOS TÍTULOS */
+
+.character-blue h2,
+.character-yellow h2,
+.character-purple h2 {
+    color: var(--character-accent);
+}
+
+
+/* LISTAS CON CIRCULITOS */
+
+.character-list {
+    list-style: none;
+
+    padding: 0;
+    margin: 20px 0;
+}
+
+.character-list li {
+    position: relative;
+
+    padding-left: 25px;
+    margin-bottom: 18px;
+
+    font-family: 'Roboto Condensed', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+
+    color: #d0d0d0;
+}
+
+
+/* CIRCULITO DE CADA ELEMENTO */
+
+.character-list li::before {
+    content: "";
+
+    position: absolute;
+
+    left: 2px;
+    top: 9px;
+
+    width: 9px;
+    height: 9px;
+
+    border-radius: 50%;
+
+    background-color: var(--character-accent);
+
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.06);
+}
+
+
+/* RESALTAR LOS NOMBRES DE CADA REGLA */
+
+.character-list li strong {
+    color: #eeeeee;
+    font-weight: 700;
+}
+
+
+/* ADAPTACIÓN A CELULARES */
+
+@media (max-width: 600px) {
+
+    .character-list li {
+        font-size: 14px;
+        padding-left: 22px;
+        margin-bottom: 15px;
+    }
+
+    .character-list li::before {
+        width: 8px;
+        height: 8px;
+    }
+
+}
+
+
+/* ==========================================
+   ACLARACIONES DE ROL
+========================================== */
+
+.role-clarifications {
+    --role-accent: #82a9c7;
+}
+
+/* TÍTULO */
+
+.role-clarifications h2 {
+    color: var(--role-accent);
+}
+
+/* LISTA */
+
+.role-list {
+    list-style: none;
+    padding: 0;
+    margin: 25px 0;
+}
+
+/* CADA ACLARACIÓN */
+
+.role-list li {
+    position: relative;
+
+    padding-left: 27px;
+    margin-bottom: 22px;
+
+    font-family: 'Roboto Condensed', sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+
+    color: #d0d0d0;
+}
+
+/* CÍRCULOS */
+
+.role-list li::before {
+    content: "";
+
+    position: absolute;
+
+    left: 3px;
+    top: 10px;
+
+    width: 9px;
+    height: 9px;
+
+    border-radius: 50%;
+
+    background: var(--role-accent);
+
+    box-shadow: 0 0 0 3px rgba(130, 169, 199, 0.12);
+}
+
+/* CONCEPTOS PRINCIPALES */
+
+.role-list li strong {
+    color: #eeeeee;
+    font-weight: 700;
+}
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+
+    .role-list li {
+        font-size: 14px;
+        padding-left: 22px;
+        margin-bottom: 17px;
+    }
+
+    .role-list li::before {
+        width: 8px;
+        height: 8px;
+    }
+
+}
+
+/* ==========================================
+   EQUIPAMIENTO - TWDW INERTIA
+========================================== */
+
+
+/* PORTADA */
+
+.equipment-hero {
+    background-image: url("equipamiento-banner.png");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+
+/* DISTRIBUCIÓN */
+
+.equipment-entry {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: start;
+}
+
+.equipment-entry .history-figure {
+    order: 1;
+}
+
+.equipment-entry .history-text {
+    order: 2;
+}
+
+
+/* COLORES DE LOS TÍTULOS */
+
+.equipment-armament h2 {
+    color: #d65b5b;
+}
+
+.equipment-vehicles h2 {
+    color: #579bdc;
+}
+
+.equipment-protection h2 {
+    color: #dfb849;
+}
+
+
+/* IMÁGENES */
+
+.equipment-armament-image {
+    background-image: url("E1.png");
+    background-position: center;
+}
+
+.equipment-vehicle-image {
+    background-image: url("E3.png");
+    background-position: center;
+}
+
+.equipment-protection-image {
+    background-image: url("E2.png");
+    background-position: center;
+}
+
+
+/* ADAPTACIÓN A TABLETS */
+
+@media (max-width: 1000px) {
+
+    .equipment-entry {
+        grid-template-columns: 1fr;
+    }
+
+    .equipment-entry .history-figure {
+        order: 1;
+    }
+
+    .equipment-entry .history-text {
+        order: 2;
+    }
+
+}
+
+/* ==========================================
+   EQUIPAMIENTO - ORGANIZACIÓN DEL CONTENIDO
+========================================== */
+
+
+/* COLORES DE CADA CATEGORÍA */
+
+.equipment-armament {
+    --equipment-accent: #d65b5b;
+}
+
+.equipment-vehicles {
+    --equipment-accent: #579bdc;
+}
+
+.equipment-protection {
+    --equipment-accent: #dfb849;
+}
+
+
+/* SUBTÍTULOS INTERNOS */
+
+.equipment-subtitle {
+    font-family: 'Oswald', sans-serif;
+
+    font-size: 21px;
+    font-weight: 500;
+
+    color: var(--equipment-accent);
+
+    margin-top: 30px;
+    margin-bottom: 16px;
+
+    padding-bottom: 8px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+
+    letter-spacing: 0.5px;
+}
+
+
+/* LISTAS CON CIRCULITOS */
+
+.equipment-list {
+    list-style: none;
+
+    padding: 0;
+    margin: 20px 0 25px;
+}
+
+.equipment-list li {
+    position: relative;
+
+    padding-left: 26px;
+    margin-bottom: 20px;
+
+    font-family: 'Roboto Condensed', sans-serif;
+
+    font-size: 15px;
+    line-height: 1.75;
+
+    color: #d0d0d0;
+}
+
+
+/* CIRCULITOS DE COLOR */
+
+.equipment-list li::before {
+    content: "";
+
+    position: absolute;
+
+    left: 3px;
+    top: 9px;
+
+    width: 9px;
+    height: 9px;
+
+    border-radius: 50%;
+
+    background: var(--equipment-accent);
+
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.05);
+}
+
+
+/* NOMBRES DESTACADOS */
+
+.equipment-list li strong {
+    color: #eeeeee;
+    font-weight: 700;
+}
+
+
+/* TABLA DE PROTECCIÓN */
+
+.protection-table-container {
+    width: 100%;
+
+    overflow-x: auto;
+
+    margin: 20px 0 30px;
+}
+
+.protection-table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    background: #303030;
+
+    color: #d0d0d0;
+
+    font-family: 'Roboto Condensed', sans-serif;
+
+    font-size: 14px;
+}
+
+.protection-table th {
+    background: #454545;
+
+    color: #dfb849;
+
+    font-family: 'Oswald', sans-serif;
+
+    font-weight: 500;
+
+    text-align: left;
+
+    padding: 14px 12px;
+
+    border-bottom: 2px solid #dfb849;
+}
+
+.protection-table td {
+    padding: 13px 12px;
+
+    border-bottom: 1px solid #505050;
+}
+
+.protection-table tbody tr:hover {
+    background: #414141;
+}
+
+.protection-table td:first-child {
+    font-weight: bold;
+    color: #ffffff;
+}
+
+
+/* ADAPTACIÓN A CELULARES */
+
+@media (max-width: 600px) {
+
+    .equipment-subtitle {
+        font-size: 18px;
+    }
+
+    .equipment-list li {
+        font-size: 14px;
+        padding-left: 22px;
+        margin-bottom: 16px;
+    }
+
+    .protection-table {
+        font-size: 12px;
+    }
+
+    .protection-table th,
+    .protection-table td {
+        padding: 10px 8px;
+    }
+
+}
+
+/* ==========================================
+   RELACIONES ENTRE FACCIONES
+   TWDW INERTIA
+========================================== */
+
+
+/* PORTADA */
+
+.relations-hero {
+    background-image: url("relaciones-banner.png");
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+
+/* COLORES DE LAS FACCIONES */
+
+.faction-uscpf {
+    --faction-color: #cf5353;
+}
+
+.faction-gcsa {
+    --faction-color: #70ad86;
+}
+
+.faction-nato {
+    --faction-color: #d69a53;
+}
+
+.faction-acmf {
+    --faction-color: #aa4141;
+}
+
+.faction-longfaces {
+    --faction-color: #bd5757;
+}
+
+.faction-blacksabbath {
+    --faction-color: #a6a6a6;
+}
+
+
+/* ENCABEZADO DE CADA FACCIÓN */
+
+.relationship-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 17px;
+
+    margin-bottom: 22px;
+}
+
+
+/* NUMERACIÓN CIRCULAR */
+
+.relationship-number {
+    flex-shrink: 0;
+
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 2px solid var(--faction-color);
+    border-radius: 50%;
+
+    color: var(--faction-color);
+
+    font-family: 'Oswald', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+
+    margin-top: 3px;
+}
+
+
+/* TÍTULOS PRINCIPALES */
+
+.relationship-heading h2 {
+    color: var(--faction-color);
+
+    font-family: 'Oswald', sans-serif;
+
+    font-size: clamp(24px, 2.4vw, 34px);
+
+    line-height: 1.2;
+
+    margin-bottom: 12px;
+}
+
+
+/* CLASIFICACIÓN DE HOSTILIDAD */
+
+.relationship-status {
+    display: inline-block;
+
+    padding: 5px 12px;
+
+    border: 1px solid var(--faction-color);
+
+    border-left: 3px solid var(--faction-color);
+
+    background: rgba(0, 0, 0, 0.20);
+
+    color: var(--faction-color);
+
+    font-family: 'Oswald', sans-serif;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    letter-spacing: 1px;
+}
+
+
+/* SUBTÍTULOS */
+
+.relationship-subtitle {
+    font-family: 'Oswald', sans-serif;
+
+    font-size: 19px;
+    font-weight: 500;
+
+    color: var(--faction-color);
+
+    margin-top: 25px;
+    margin-bottom: 17px;
+
+    padding-bottom: 9px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+
+    letter-spacing: 0.5px;
+}
+
+
+/* PÁRRAFOS */
+
+.relationship-text p {
+    font-size: 15px;
+    line-height: 1.75;
+
+    color: #d0d0d0;
+
+    margin-bottom: 17px;
+}
+
+
+/* RESALTAR NOMBRES Y ORGANIZACIONES */
+
+.relationship-text strong {
+    color: #eeeeee;
+    font-weight: 700;
+}
+
+
+/* IMÁGENES DE LAS SEIS FACCIONES */
+
+.relationship-photo-01 {
+    background-image: url("F1.png");
+    background-position: center;
+}
+
+.relationship-photo-02 {
+    background-image: url("F2.png");
+    background-position: center;
+}
+
+.relationship-photo-03 {
+    background-image: url("F3.png");
+    background-position: center;
+}
+
+.relationship-photo-04 {
+    background-image: url("F4.png");
+    background-position: center;
+}
+
+.relationship-photo-05 {
+    background-image: url("F5.png");
+    background-position: center;
+}
+
+.relationship-photo-06 {
+    background-image: url("F6.png");
+    background-position: center;
+}
+
+
+/* SEPARACIÓN ENTRE FACCIONES */
+
+.relationship-entry {
+    padding-top: 40px;
+    padding-bottom: 55px;
+
+    scroll-margin-top: 75px;
+}
+
+
+/* ADAPTACIÓN A TABLETS */
+
+@media (max-width: 1000px) {
+
+    .relationship-heading h2 {
+        font-size: 29px;
+    }
+
+    .relationship-subtitle {
+        font-size: 18px;
+    }
+
+    .relationship-entry {
+        padding-top: 25px;
+        padding-bottom: 40px;
+    }
+
+}
+
+
+/* ADAPTACIÓN A CELULARES */
+
+@media (max-width: 600px) {
+
+    .relationship-heading {
+        gap: 12px;
+    }
+
+    .relationship-number {
+        width: 35px;
+        height: 35px;
+
+        font-size: 14px;
+    }
+
+    .relationship-heading h2 {
+        font-size: 23px;
+    }
+
+    .relationship-status {
+        font-size: 10px;
+    }
+
+    .relationship-subtitle {
+        font-size: 17px;
+    }
+
+    .relationship-text p {
+        font-size: 14px;
+        line-height: 1.65;
+    }
+
+}
+
+/* ==========================================
+   ORGANIZACIONES - TWDW INERTIA
+========================================== */
+
+
+/* PORTADA */
+
+.organizations-hero {
+    background-image: url("organizaciones-banner.png");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+
+/* ==========================================
+   DISTRIBUCIÓN GENERAL
+========================================== */
+
+.organizations-container {
+    padding-top: 15px;
+}
+
+.organization-entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+
+    gap: 45px;
+
+    padding: 40px 2.8% 55px;
+
+    align-items: start;
+
+    scroll-margin-top: 75px;
+}
+
+
+/* TEXTO A LA IZQUIERDA */
+
+.organization-text {
+    order: 1;
+
+    width: 100%;
+    min-width: 0;
+
+    padding-top: 10px;
+}
+
+
+/* IMAGEN A LA DERECHA */
+
+.organization-figure {
+    order: 2;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+}
+
+.organization-figure .history-photo {
+    width: 100%;
+    height: 450px;
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    background-color: #444444;
+
+    transition: filter 0.3s ease;
+}
+
+.organization-figure:hover .history-photo {
+    filter: brightness(1.1);
+}
+
+
+/* ==========================================
+   COLORES DE IDENTIFICACIÓN
+========================================== */
+
+.org-uscpf {
+    --org-color: #7292b5;
+}
+
+.org-nato {
+    --org-color: #9aafc2;
+}
+
+.org-gcsa {
+    --org-color: #79ad91;
+}
+
+.org-acmf {
+    --org-color: #bc5656;
+}
+
+.org-longfaces {
+    --org-color: #bd8b70;
+}
+
+.org-blacksabbath {
+    --org-color: #a6a6a6;
+}
+
+.org-patriots {
+    --org-color: #c3a45c;
+}
+
+
+/* ==========================================
+   ENCABEZADOS
+========================================== */
+
+.organization-heading {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 16px;
+
+    margin-bottom: 25px;
+}
+
+
+/* NUMERADOR CIRCULAR */
+
+.organization-number {
+    flex-shrink: 0;
+
+    width: 43px;
+    height: 43px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 2px solid var(--org-color);
+    border-radius: 50%;
+
+    color: var(--org-color);
+
+    font-family: 'Oswald', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+
+    margin-top: 3px;
+
+    background: rgba(0, 0, 0, 0.15);
+}
+
+
+/* TÍTULO PRINCIPAL */
+
+.organization-heading h2 {
+    font-family: 'Oswald', sans-serif;
+
+    font-size: clamp(25px, 2.5vw, 36px);
+    font-weight: 600;
+
+    line-height: 1.2;
+
+    color: var(--org-color);
+
+    margin-bottom: 9px;
+
+    letter-spacing: 0.3px;
+}
+
+
+/* DENOMINACIÓN SECUNDARIA */
+
+.organization-alias {
+    display: inline-block;
+
+    font-family: 'Oswald', sans-serif;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    letter-spacing: 1.5px;
+
+    color: #bdbdbd;
+}
+
+
+/* ==========================================
+   ESTADO ESPECIAL
+========================================== */
+
+.organization-status {
+    display: inline-block;
+
+    padding: 6px 12px;
+
+    margin-bottom: 22px;
+
+    border: 1px solid var(--org-color);
+    border-left: 3px solid var(--org-color);
+
+    background: rgba(0, 0, 0, 0.2);
+
+    color: var(--org-color);
+
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+
+    letter-spacing: 1px;
+}
+
+
+/* ==========================================
+   SUBTÍTULOS Y BARRAS SEPARADORAS
+========================================== */
+
+.organization-subtitle {
+    position: relative;
+
+    font-family: 'Oswald', sans-serif;
+
+    font-size: 20px;
+    font-weight: 500;
+
+    color: var(--org-color);
+
+    margin-top: 30px;
+    margin-bottom: 18px;
+
+    padding-bottom: 10px;
+
+    letter-spacing: 0.5px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+}
+
+
+/* BARRA COLOREADA BAJO CADA SUBTÍTULO */
+
+.organization-subtitle::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: -1px;
+
+    width: 75px;
+    height: 2px;
+
+    background: var(--org-color);
+}
+
+
+/* ==========================================
+   PÁRRAFOS
+========================================== */
+
+.organization-text p {
+    font-family: 'Roboto Condensed', sans-serif;
+
+    font-size: 15px;
+    line-height: 1.75;
+
+    color: #d0d0d0;
+
+    margin-bottom: 16px;
+}
+
+.organization-text strong {
+    color: #eeeeee;
+    font-weight: 700;
+}
+
+
+/* ==========================================
+   LISTAS CON NUMERADORES CIRCULARES
+========================================== */
+
+.organization-list {
+    list-style: none;
+
+    padding: 0;
+    margin: 20px 0 28px;
+
+    counter-reset: organization-counter;
+}
+
+.organization-list li {
+    position: relative;
+
+    counter-increment: organization-counter;
+
+    padding-left: 34px;
+
+    margin-bottom: 17px;
+
+    font-family: 'Roboto Condensed', sans-serif;
+
+    font-size: 15px;
+    line-height: 1.7;
+
+    color: #d0d0d0;
+}
+
+
+/* CÍRCULOS NUMERADOS */
+
+.organization-list li::before {
+    content: counter(organization-counter);
+
+    position: absolute;
+
+    left: 0;
+    top: 2px;
+
+    width: 23px;
+    height: 23px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--org-color);
+    border-radius: 50%;
+
+    color: var(--org-color);
+
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+
+/* NOMBRES DE UNIDADES */
+
+.organization-list li strong {
+    color: #eeeeee;
+    font-weight: 700;
+}
+
+
+/* ==========================================
+   DESCRIPCIÓN DE LAS IMÁGENES
+========================================== */
+
+.organization-figure figcaption {
+    margin-top: 12px;
+
+    font-size: 11px;
+
+    line-height: 1.5;
+
+    color: #bdbdbd;
+
+    text-align: center;
+}
+
+
+/* ==========================================
+   SEPARACIÓN ENTRE ORGANIZACIONES
+========================================== */
+
+.organization-entry + .organization-entry {
+    border-top: 1px solid rgba(255, 255, 255, 0.13);
+}
+
+
+/* ==========================================
+   IMÁGENES DE LAS ORGANIZACIONES
+========================================== */
+
+.organization-photo-01 {
+    background-image: url("ORG1.png");
+}
+
+.organization-photo-02 {
+    background-image: url("ORG2.png");
+}
+
+.organization-photo-03 {
+    background-image: url("ORG3.png");
+}
+
+.organization-photo-04 {
+    background-image: url("ORG4.png");
+}
+
+.organization-photo-05 {
+    background-image: url("ORG5.png");
+}
+
+.organization-photo-06 {
+    background-image: url("ORG6.png");
+}
+
+.organization-photo-07 {
+    background-image: url("ORG7.png");
+}
+
+
+/* ==========================================
+   TABLETS
+========================================== */
+
+@media (max-width: 1000px) {
+
+    .organization-entry {
+        grid-template-columns: 1fr;
+
+        gap: 22px;
+
+        padding: 30px 4% 45px;
+    }
+
+    .organization-text {
+        order: 1;
+    }
+
+    .organization-figure {
+        order: 2;
+    }
+
+    .organization-figure .history-photo {
+        height: 380px;
+    }
+
+}
+
+
+/* ==========================================
+   CELULARES
+========================================== */
+
+@media (max-width: 600px) {
+
+    .organization-entry {
+        padding: 25px 18px 40px;
+        gap: 18px;
+    }
+
+    .organization-heading {
+        gap: 11px;
+    }
+
+    .organization-number {
+        width: 35px;
+        height: 35px;
+
+        font-size: 14px;
+    }
+
+    .organization-heading h2 {
+        font-size: 23px;
+    }
+
+    .organization-alias {
+        font-size: 10px;
+    }
+
+    .organization-subtitle {
+        font-size: 17px;
+    }
+
+    .organization-text p {
+        font-size: 14px;
+        line-height: 1.65;
+    }
+
+    .organization-list li {
+        font-size: 14px;
+
+        padding-left: 30px;
+
+        margin-bottom: 15px;
+    }
+
+    .organization-figure .history-photo {
+        height: 250px;
+    }
+
+}
+
+/* ==========================================
+   HISTORIA DEL MUNDO
+   REDISEÑO DEL ARCHIVO HISTÓRICO
+========================================== */
+
+
+/* CONTADOR AUTOMÁTICO DE CAPÍTULOS */
+
+.history-container {
+    counter-reset: history-counter;
+}
+
+
+/* SEPARACIÓN GENERAL */
+
+.history-entry {
+    counter-increment: history-counter;
+
+    padding-top: 48px;
+    padding-bottom: 55px;
+
+    gap: 45px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+
+/* ==========================================
+   PANEL DE TEXTO
+========================================== */
+
+.history-entry:not(.history-full) .history-text {
+
+    background: rgba(55, 55, 55, 0.93);
+
+    padding: 32px 35px;
+
+    border-left: 3px solid #777777;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.18);
+
+    position: relative;
+
+}
+
+
+/* ETIQUETA DE ARCHIVO AUTOMÁTICA */
+
+.history-text::before {
+
+    content: "ARCHIVO HISTÓRICO  /  REGISTRO " counter(history-counter, decimal-leading-zero);
+
+    display: block;
+
+    font-family: 'Oswald', sans-serif;
+
+    font-size: 10px;
+
+    font-weight: 500;
+
+    letter-spacing: 2px;
+
+    color: #929292;
+
+    margin-bottom: 22px;
+
+}
+
+
+/* ==========================================
+   TÍTULOS
+========================================== */
+
+.history-text h2 {
+
+    font-family: 'Oswald', sans-serif;
+
+    font-size: clamp(30px, 3vw, 42px);
+
+    font-weight: 600;
+
+    line-height: 1.2;
+
+    color: #eeeeee;
+
+    letter-spacing: 0.8px;
+
+    margin-bottom: 25px;
+
+    padding-bottom: 13px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+
+    position: relative;
+
+}
+
+
+/* PEQUEÑA BARRA DECORATIVA */
+
+.history-text h2::after {
+
+    content: "";
+
+    position: absolute;
+
+    bottom: -1px;
+    left: 0;
+
+    width: 85px;
+    height: 2px;
+
+    background: #929292;
+
+}
+
+
+/* ==========================================
+   CITAS HISTÓRICAS
+========================================== */
+
+.history-text blockquote {
+
+    font-family: Georgia, serif;
+
+    font-size: 15px;
+
+    font-style: italic;
+
+    font-weight: normal;
+
+    line-height: 1.75;
+
+    color: #dedede;
+
+    padding: 15px 20px;
+
+    margin-bottom: 16px;
+
+    background: rgba(0, 0, 0, 0.18);
+
+    border-left: 3px solid #858585;
+
+}
+
+
+/* ==========================================
+   FECHAS Y REFERENCIAS
+========================================== */
+
+.history-date {
+
+    display: inline-block;
+
+    padding: 7px 11px;
+
+    margin-bottom: 25px;
+
+    font-family: 'Oswald', sans-serif;
+
+    font-size: 10px;
+
+    font-style: normal;
+
+    letter-spacing: 1px;
+
+    color: #bdbdbd;
+
+    background: rgba(0, 0, 0, 0.22);
+
+    border: 1px solid rgba(255, 255, 255, 0.10);
+
+}
+
+
+/* ==========================================
+   PÁRRAFOS
+========================================== */
+
+.history-text p {
+
+    font-family: 'Roboto Condensed', sans-serif;
+
+    font-size: 15px;
+
+    line-height: 1.85;
+
+    color: #d0d0d0;
+
+    text-align: left;
+
+    margin-bottom: 20px;
+
+}
+
+
+/* SEPARACIÓN ENTRE PÁRRAFOS */
+
+.history-text p:last-child {
+
+    margin-bottom: 0;
+
+}
+
+
+/* ==========================================
+   IMÁGENES HISTÓRICAS
+========================================== */
+
+.history-figure {
+
+    padding: 7px;
+
+    background: #353535;
+
+    border: 1px solid rgba(255, 255, 255, 0.10);
+
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.25);
+
+}
+
+.history-photo {
+
+    width: 100%;
+
+    height: 420px;
+
+    background-size: cover;
+
+    background-position: center;
+
+    transition: filter 0.3s ease;
+
+}
+
+.history-figure:hover .history-photo {
+
+    filter: brightness(1.08);
+
+}
+
+.history-figure figcaption {
+
+    padding: 11px 5px 5px;
+
+    font-family: 'Roboto Condensed', sans-serif;
+
+    font-size: 11px;
+
+    line-height: 1.5;
+
+    color: #aaaaaa;
+
+}
+
+
+/* ==========================================
+   SECCIONES SIN IMAGEN
+========================================== */
+
+.history-entry.history-full {
+
+    display: block;
+
+    padding: 50px 4% 55px;
+
+}
+
+.history-entry.history-full .history-text {
+
+    width: 100%;
+
+    max-width: 1350px;
+
+    margin: 0 auto;
+
+    padding: 40px 55px;
+
+    background: rgba(55, 55, 55, 0.93);
+
+    border-top: 2px solid #858585;
+
+    border-left: none;
+
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.18);
+
+}
+
+
+/* CENTRAR LOS TEXTOS DE LAS SECCIONES COMPLETAS */
+
+.history-entry.history-full .history-text h2 {
+
+    text-align: center;
+
+}
+
+.history-entry.history-full .history-text h2::after {
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+}
+
+.history-entry.history-full .history-text blockquote {
+
+    text-align: center;
+
+    max-width: 1000px;
+
+    margin-left: auto;
+
+    margin-right: auto;
+
+}
+
+.history-entry.history-full .history-text .history-date {
+
+    display: block;
+
+    width: fit-content;
+
+    margin-left: auto;
+
+    margin-right: auto;
+
+}
+
+.history-entry.history-full .history-text p {
+
+    max-width: 1150px;
+
+    margin-left: auto;
+
+    margin-right: auto;
+
+    text-align: center;
+
+}
+
+
+/* ==========================================
+   EFECTO DE SEPARACIÓN ENTRE CAPÍTULOS
+========================================== */
+
+.history-entry + .history-entry {
+
+    position: relative;
+
+}
+
+
+/* ==========================================
+   TABLETS
+========================================== */
+
+@media (max-width: 1000px) {
+
+    .history-entry {
+
+        gap: 24px;
+
+        padding: 35px 4% 45px;
+
+    }
+
+    .history-entry:not(.history-full) .history-text {
+
+        padding: 28px;
+
+    }
+
+    .history-photo {
+
+        height: 350px;
+
+    }
+
+    .history-entry.history-full .history-text {
+
+        padding: 35px;
+
+    }
+
+}
+
+
+/* ==========================================
+   CELULARES
+========================================== */
+
+@media (max-width: 600px) {
+
+    .history-entry {
+
+        padding: 25px 18px 35px;
+
+        gap: 18px;
+
+    }
+
+    .history-entry:not(.history-full) .history-text {
+
+        padding: 23px 19px;
+
+    }
+
+    .history-text h2 {
+
+        font-size: 27px;
+
+        margin-bottom: 20px;
+
+    }
+
+    .history-text blockquote {
+
+        font-size: 13px;
+
+        padding: 12px 14px;
+
+    }
+
+    .history-text p {
+
+        font-size: 14px;
+
+        line-height: 1.7;
+
+        margin-bottom: 17px;
+
+    }
+
+    .history-photo {
+
+        height: 240px;
+
+    }
+
+    .history-entry.history-full {
+
+        padding: 25px 18px 35px;
+
+    }
+
+    .history-entry.history-full .history-text {
+
+        padding: 27px 20px;
+
+    }
+
+    .history-entry.history-full .history-text p {
+
+        font-size: 14px;
+
+        line-height: 1.7;
+
+    }
+
+}
+
+/* ==========================================
+   INICIO - REDISEÑO INSTITUCIONAL
+   TWDW INERTIA
+========================================== */
+
+
+/* ==========================================
+   PORTADA PRINCIPAL
+========================================== */
+
+.home-page .hero {
+    min-height: 600px;
+}
+
+.home-page .hero-overlay {
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.48),
+        rgba(0, 0, 0, 0.58),
+        rgba(0, 0, 0, 0.72)
+    );
+}
+
+.home-page .hero-content {
+    transform: translateY(-10px);
+}
+
+.home-page .hero-kicker {
+    display: block;
+
+    margin-bottom: 18px;
+
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+
+    letter-spacing: 4px;
+
+    color: #c0c0c0;
+}
+
+/* TÍTULO PRINCIPAL */
+
+.home-page .hero-content h1 {
+    display: inline-block;
+
+    position: relative;
+
+    padding: 0 12px 18px;
+
+    font-size: clamp(50px, 7vw, 88px);
+
+    letter-spacing: 3px;
+}
+
+/* SUBRAYADO DEL TÍTULO */
+
+.home-page .hero-content h1::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: 0;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 75%;
+    height: 3px;
+
+    background: #bdbdbd;
+
+    box-shadow: 0 0 12px rgba(255,255,255,0.15);
+}
+
+.home-page .hero-content p {
+    margin-top: 22px;
+
+    font-size: clamp(14px, 1.8vw, 20px);
+
+    letter-spacing: 4px;
+}
+
+
+/* ==========================================
+   SEPARADOR DECORATIVO
+========================================== */
+
+.home-page .separator {
+    height: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #343434;
+
+    border-top: 1px solid rgba(255,255,255,0.12);
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+.home-page .separator span {
+    padding: 0 25px;
+
+    font-family: 'Oswald', sans-serif;
+    font-size: 10px;
+
+    letter-spacing: 3px;
+
+    color: #a5a5a5;
+}
+
+.home-page .separator::before,
+.home-page .separator::after {
+    content: "";
+
+    width: 150px;
+    max-width: 15%;
+
+    height: 1px;
+
+    background: rgba(255,255,255,0.2);
+}
+
+
+/* ==========================================
+   CONTENIDO PRINCIPAL
+========================================== */
+
+.home-page .content {
+    background: rgba(35,35,35,0.96);
+
+    padding-bottom: 70px;
+}
+
+
+/* ==========================================
+   BIENVENIDA Y EMBLEMA
+========================================== */
+
+.home-page .welcome-section {
+    min-height: auto;
+
+    padding: 85px 20px 70px;
+
+    position: relative;
+}
+
+/* EMBLEMA ENMARCADO */
+
+.home-page .emblem {
+    position: relative;
+
+    width: 190px;
+    height: 190px;
+
+    padding: 12px;
+
+    margin-bottom: 30px;
+
+    background: rgba(255,255,255,0.025);
+
+    border: 1px solid rgba(255,255,255,0.22);
+
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+.home-page .emblem::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 6px;
+
+    border: 1px solid rgba(255,255,255,0.09);
+
+    pointer-events: none;
+}
+
+.home-page .emblem img {
+    position: relative;
+    z-index: 1;
+}
+
+/* TÍTULO DE BIENVENIDA */
+
+.home-page .welcome-section h2 {
+    position: relative;
+
+    display: inline-block;
+
+    padding-bottom: 13px;
+
+    font-size: 34px;
+
+    letter-spacing: 3px;
+}
+
+.home-page .welcome-section h2::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: 0;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 85px;
+    height: 2px;
+
+    background: #929292;
+}
+
+.home-page .welcome-subtitle {
+    margin-top: 18px;
+
+    font-size: 11px;
+
+    letter-spacing: 2.5px;
+
+    color: #a8a8a8;
+}
+
+
+/* ==========================================
+   PANEL DE PRESENTACIÓN
+========================================== */
+
+.home-page .home-intro {
+    width: 90%;
+    max-width: 1200px;
+
+    margin: 0 auto;
+
+    padding: 15px 0 45px;
+}
+
+.home-page .home-intro-card {
+    position: relative;
+
+    padding: 28px 40px 20px;
+
+    background: linear-gradient(
+        135deg,
+        #3b3b3b,
+        #303030
+    );
+
+    border: 1px solid rgba(255,255,255,0.12);
+
+    border-left: 4px solid #858585;
+
+    box-shadow: 0 8px 25px rgba(0,0,0,0.22);
+}
+
+/* LÍNEA SUPERIOR DEL PANEL */
+
+.home-page .home-intro-topline {
+    display: flex;
+    justify-content: space-between;
+
+    padding-bottom: 15px;
+
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+
+    font-family: 'Oswald', sans-serif;
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    color: #999999;
+}
+
+/* CONTENIDO */
+
+.home-page .home-intro-content {
+    display: grid;
+
+    grid-template-columns: 90px 1fr;
+
+    gap: 25px;
+
+    align-items: start;
+
+    padding: 35px 0;
+}
+
+.home-page .home-intro-number {
+    font-family: 'Oswald', sans-serif;
+
+    font-size: 65px;
+    font-weight: 600;
+
+    line-height: 1;
+
+    color: #777777;
+
+    opacity: 0.65;
+}
+
+.home-page .home-intro-text h2 {
+    font-family: 'Oswald', sans-serif;
+
+    font-size: 30px;
+    font-weight: 600;
+
+    letter-spacing: 1px;
+
+    color: #e5e5e5;
+}
+
+/* SEPARADOR DEL TÍTULO */
+
+.home-page .home-title-line {
+    width: 75px;
+    height: 2px;
+
+    margin: 13px 0 23px;
+
+    background: #929292;
+}
+
+.home-page .home-intro-text p {
+    max-width: 900px;
+
+    font-size: 15px;
+    line-height: 1.85;
+
+    color: #cecece;
+
+    margin-bottom: 15px;
+}
+
+/* PIE DEL PANEL */
+
+.home-page .home-intro-footer {
+    padding-top: 14px;
+
+    border-top: 1px solid rgba(255,255,255,0.10);
+
+    font-family: 'Oswald', sans-serif;
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    color: #898989;
+
+    text-align: right;
+}
+
+
+/* ==========================================
+   ENCABEZADO DE LAS TARJETAS
+========================================== */
+
+.home-page .home-records {
+    width: 90%;
+    max-width: 1200px;
+
+    margin: 0 auto;
+
+    padding: 30px 0 20px;
+}
+
+.home-page .home-records-heading {
+    text-align: center;
+
+    margin-bottom: 40px;
+}
+
+.home-page .home-records-heading > span {
+    font-family: 'Oswald', sans-serif;
+
+    font-size: 11px;
+
+    letter-spacing: 3px;
+
+    color: #929292;
+}
+
+.home-page .home-records-heading h2 {
+    font-family: 'Oswald', sans-serif;
+
+    font-size: 35px;
+    font-weight: 600;
+
+    letter-spacing: 1.5px;
+
+    color: #e5e5e5;
+
+    margin-top: 10px;
+}
+
+.home-page .home-records-heading p {
+    font-size: 14px;
+
+    color: #aaaaaa;
+
+    margin-top: 12px;
+}
+
+.home-page .home-heading-decoration {
+    width: 90px;
+    height: 2px;
+
+    margin: 22px auto 0;
+
+    background: #858585;
+}
+
+
+/* ==========================================
+   DISTRIBUCIÓN DE TARJETAS
+========================================== */
+
+.home-page .home-card-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 22px;
+}
+
+
+/* ==========================================
+   TARJETAS INDIVIDUALES
+========================================== */
+
+.home-page .home-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    min-height: 275px;
+
+    padding: 27px 30px;
+
+    background: linear-gradient(
+        145deg,
+        #3b3b3b,
+        #303030
+    );
+
+    border: 1px solid rgba(255,255,255,0.11);
+
+    border-top: 2px solid #777777;
+
+    box-shadow: 0 5px 18px rgba(0,0,0,0.17);
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.home-page .home-card:hover {
+    transform: translateY(-4px);
+
+    background: linear-gradient(
+        145deg,
+        #454545,
+        #353535
+    );
+
+    border-color: rgba(255,255,255,0.23);
+
+    border-top-color: #b0b0b0;
+}
+
+
+/* PARTE SUPERIOR */
+
+.home-page .home-card-topline {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 25px;
+
+    font-family: 'Oswald', sans-serif;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    color: #999999;
+}
+
+/* NÚMERO DE REGISTRO */
+
+.home-page .home-card-number {
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #777777;
+    border-radius: 50%;
+
+    font-size: 13px;
+
+    color: #bdbdbd;
+}
+
+
+/* TÍTULOS */
+
+.home-page .home-card h3 {
+    position: relative;
+
+    font-family: 'Oswald', sans-serif;
+
+    font-size: 24px;
+    font-weight: 600;
+
+    letter-spacing: 0.5px;
+
+    color: #e5e5e5;
+
+    padding-bottom: 13px;
+    margin-bottom: 17px;
+}
+
+.home-page .home-card h3::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: 55px;
+    height: 2px;
+
+    background: #858585;
+}
+
+
+/* DESCRIPCIONES */
+
+.home-page .home-card p {
+    font-size: 14px;
+
+    line-height: 1.75;
+
+    color: #c5c5c5;
+
+    margin-bottom: 25px;
+
+    flex-grow: 1;
+}
+
+
+/* ENLACE */
+
+.home-page .home-card-link {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+
+    padding-top: 13px;
+
+    border-top: 1px solid rgba(255,255,255,0.12);
+
+    text-decoration: none;
+
+    font-family: 'Oswald', sans-serif;
+
+    font-size: 11px;
+    font-weight: 500;
+
+    letter-spacing: 1.5px;
+
+    color: #bdbdbd;
+
+    transition: color 0.2s ease;
+}
+
+.home-page .home-card-link:hover {
+    color: #ffffff;
+}
+
+.home-page .home-card-link span {
+    font-size: 18px;
+
+    transition: transform 0.2s ease;
+}
+
+.home-page .home-card-link:hover span {
+    transform: translate(3px, -3px);
+}
+
+
+/* ==========================================
+   TABLETS
+========================================== */
+
+@media (max-width: 850px) {
+
+    .home-page .home-card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-page .home-card {
+        min-height: 240px;
+    }
+
+    .home-page .home-intro-content {
+        grid-template-columns: 65px 1fr;
+        gap: 18px;
+    }
+
+    .home-page .home-intro-number {
+        font-size: 50px;
+    }
+
+}
+
+
+/* ==========================================
+   CELULARES
+========================================== */
+
+@media (max-width: 600px) {
+
+    .home-page .hero-kicker {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .home-page .hero-content h1 {
+        font-size: 42px;
+        padding-bottom: 14px;
+    }
+
+    .home-page .hero-content p {
+        font-size: 12px;
+        letter-spacing: 2px;
+    }
+
+    .home-page .separator {
+        height: 45px;
+    }
+
+    .home-page .separator span {
+        font-size: 9px;
+        padding: 0 12px;
+    }
+
+    .home-page .welcome-section {
+        padding: 60px 18px 45px;
+    }
+
+    .home-page .emblem {
+        width: 155px;
+        height: 155px;
+    }
+
+    .home-page .welcome-section h2 {
+        font-size: 25px;
+    }
+
+    .home-page .welcome-subtitle {
+        font-size: 9px;
+        line-height: 1.7;
+        letter-spacing: 1.5px;
+    }
+
+    .home-page .home-intro,
+    .home-page .home-records {
+        width: calc(100% - 36px);
+    }
+
+    .home-page .home-intro-card {
+        padding: 22px 20px 16px;
+    }
+
+    .home-page .home-intro-topline {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .home-page .home-intro-content {
+        display: block;
+        padding: 25px 0;
+    }
+
+    .home-page .home-intro-number {
+        font-size: 35px;
+        margin-bottom: 15px;
+    }
+
+    .home-page .home-intro-text h2 {
+        font-size: 24px;
+    }
+
+    .home-page .home-intro-text p {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .home-page .home-intro-footer {
+        font-size: 8px;
+    }
+
+    .home-page .home-records {
+        padding-top: 15px;
+    }
+
+    .home-page .home-records-heading h2 {
+        font-size: 27px;
+    }
+
+    .home-page .home-records-heading p {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .home-page .home-card {
+        min-height: 250px;
+        padding: 23px 21px;
+    }
+
+    .home-page .home-card h3 {
+        font-size: 21px;
+    }
+
+    .home-page .home-card p {
+        font-size: 13px;
+    }
+
+}
